@@ -1,0 +1,11 @@
+# What convert.py runs with. After a change:
+#   uv pip compile --python-version 3.11 --python-platform x86_64-manylinux_2_28 --generate-hashes --no-header requirements.in --output-file requirements.txt
+torch @ https://download.pytorch.org/whl/cpu/torch-2.6.0%2Bcpu-cp311-cp311-linux_x86_64.whl
+torchvision @ https://download.pytorch.org/whl/cpu/torchvision-0.21.0%2Bcpu-cp311-cp311-linux_x86_64.whl
+timm==0.4.12
+transformers==4.40.2
+numpy<2
+scipy
+pillow
+onnx
+onnxruntime

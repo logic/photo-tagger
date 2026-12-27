@@ -1,0 +1,22 @@
+# Get the model with ./get-model.sh first, and put a key in .env:
+#   echo "API_KEY=$(openssl rand -hex 32)" >.env
+services:
+  photo-tagger:
+    image: ghcr.io/logic/photo-tagger:0.1.0
+    build: .
+    restart: unless-stopped
+    environment:
+      API_KEY: ${API_KEY:?put it in .env}
+      THREADS: 4
+      # Tags you don't want, with commas between them.
+      IGNORE_TAGS: ""
+    volumes:
+      - ./model-files:/model:ro
+    ports:
+      # Only from this machine. It speaks plain HTTP: put a proxy with TLS in
+      # front of it if your gallery is elsewhere.
+      - 127.0.0.1:8080:8080
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 3g

@@ -1,0 +1,28 @@
+# Makes the model and publishes it as a release. Needed once, and again after
+# a change to model/ (with a new number here and in get-model.sh).
+name: Model
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  RELEASE: model-1
+
+jobs:
+  model:
+    # Needs 16 GB of memory, which GitHub gives public repositories.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Fails if the files aren't the ones in SHA256SUMS.
+      - run: model/make.sh out
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${RELEASE}" --target "${GITHUB_SHA}" --latest=false \
+            --title "Model (${RELEASE})" --notes-file model/RELEASE.md \
+            out/ram.onnx out/labels.tsv out/LICENSE
