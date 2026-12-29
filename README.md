@@ -2,6 +2,11 @@
 
 Tags pictures with [RAM++](https://github.com/xinyu1205/recognize-anything), on your own machine and without a graphics card. It speaks just enough of OpenAI's Responses API for [tenrankai](https://github.com/theatrus/tenrankai) to use it in place of OpenAI for its AI keywords.
 
+> [!NOTE]
+> **For tenrankai, you probably don't need this anymore.** tenrankai now has this tagger built in, with the same model (since 2026-12-28, so not in its release 0.2.1): an `[image_tagger]` section in its `config.toml` is all it takes. If the gallery's server doesn't have the memory, `tenrankai tag-server` runs only the tagger on another machine. [tenrankai's README](https://github.com/theatrus/tenrankai#ai-image-analysis) describes both.
+>
+> photo-tagger still works, on its own or with other programs, but new work happens in tenrankai. The model here stays available, because tenrankai downloads it from this project's [release](https://github.com/logic/photo-tagger/releases/tag/model-1).
+
 One picture goes in, and a list like this comes out:
 
 > man, red, hat, sunglasses, baseball hat, sky, fair, carnival
